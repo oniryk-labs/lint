@@ -2,7 +2,7 @@
   "name": "@oniryk/lint",
   "version": "0.0.1",
   "description": "Shared lint rules for JavaScript and TypeScript, with ESLint and Oxlint configs",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {
