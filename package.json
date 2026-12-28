@@ -23,6 +23,9 @@
     },
     "./package.json": "./package.json"
   },
+  "bin": {
+    "oniryk-lint": "./dist/cli.js"
+  },
   "files": [
     "dist"
   ],
