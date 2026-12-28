@@ -1,8 +1,9 @@
 import stylistic from '@stylistic/eslint-plugin'
+import type { Linter } from 'eslint'
 import tseslint from 'typescript-eslint'
-import { rules } from './rules.js'
+import { rules } from './rules/index.js'
 
-export const javascript = {
+export const javascript: Linter.Config = {
   name: 'oniryk/javascript',
   files: ['**/*.{js,jsx,mjs,cjs}'],
   plugins: {
@@ -11,7 +12,7 @@ export const javascript = {
   rules,
 }
 
-export const typescript = {
+export const typescript: Linter.Config = {
   name: 'oniryk/typescript',
   files: ['**/*.{ts,tsx,mts,cts}'],
   plugins: {

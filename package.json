@@ -5,14 +5,30 @@
   "license": "ISC",
   "type": "module",
   "exports": {
-    ".": { "types": "./src/rules.d.ts", "default": "./src/rules.js" },
-    "./rules": { "types": "./src/rules.d.ts", "default": "./src/rules.js" },
-    "./eslint": { "types": "./src/eslint.d.ts", "default": "./src/eslint.js" },
-    "./oxlint": { "types": "./src/oxlint.d.ts", "default": "./src/oxlint.js" },
+    ".": {
+      "types": "./dist/rules/index.d.ts",
+      "default": "./dist/rules/index.js"
+    },
+    "./rules": {
+      "types": "./dist/rules/index.d.ts",
+      "default": "./dist/rules/index.js"
+    },
+    "./eslint": {
+      "types": "./dist/eslint.d.ts",
+      "default": "./dist/eslint.js"
+    },
+    "./oxlint": {
+      "types": "./dist/oxlint.d.ts",
+      "default": "./dist/oxlint.js"
+    },
     "./package.json": "./package.json"
   },
-  "files": ["src"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "publishConfig": {
@@ -25,12 +41,19 @@
     "typescript-eslint": "^8.0.0"
   },
   "peerDependenciesMeta": {
-    "eslint": { "optional": true },
-    "oxlint": { "optional": true },
-    "typescript-eslint": { "optional": true }
+    "eslint": {
+      "optional": true
+    },
+    "oxlint": {
+      "optional": true
+    },
+    "typescript-eslint": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "oxlint": "^1.99.0",
     "typescript": "^6.0.3",
