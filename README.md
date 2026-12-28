@@ -1,20 +1,28 @@
 # @oniryk/lint
 
-Regras de lint compartilhadas para JavaScript e TypeScript, com configs para ESLint e Oxlint.
+Base lint rules recommended by Oniryk Labs for JavaScript and TypeScript projects, with configs for ESLint and Oxlint.
 
-## Instalação
+## Installation
 
-Com ESLint:
+With ESLint:
 
 ```sh
 npm i -D @oniryk/lint eslint typescript-eslint @stylistic/eslint-plugin
 ```
 
-Com Oxlint:
+With Oxlint:
 
 ```sh
 npm i -D @oniryk/lint oxlint @stylistic/eslint-plugin
 ```
+
+## Automated setup
+
+```sh
+npx @oniryk/lint setup [--eslint | --oxlint] [--pm npm|pnpm|yarn|bun] [--cwd <dir>]
+```
+
+Installs `@oniryk/lint` and the chosen linter's dependencies into the project and generates `eslint.config.js` or `oxlint.config.ts`. Detects the package manager from the lockfile and does not overwrite an existing config.
 
 ## ESLint
 
@@ -28,9 +36,9 @@ export default [
 ]
 ```
 
-O default export é um array com as configs `javascript` e `typescript`; ambas também são exports nomeados, se quiser usar só uma.
+The default export is an array with the `javascript` and `typescript` configs; both are also named exports if you only want one of them.
 
-Em arquivos TypeScript, `no-unused-vars` é aplicado via `@typescript-eslint/no-unused-vars` com as mesmas opções, porque a regra base do ESLint não lida bem com usos só de tipo.
+In TypeScript files, `no-unused-vars` is applied through `@typescript-eslint/no-unused-vars` with the same options, because the base ESLint rule does not handle type-only usages well.
 
 ## Oxlint
 
@@ -44,21 +52,13 @@ export default defineConfig({
 })
 ```
 
-O `.oxlintrc.json` não aceita pacotes em `extends`; para consumir a config compartilhada é preciso usar `oxlint.config.ts`. As regras `stylistic/*` são carregadas via `jsPlugins` do `@stylistic/eslint-plugin`.
+`.oxlintrc.json` does not accept packages in `extends`; to consume the shared config you need to use `oxlint.config.ts`. The `stylistic/*` rules are loaded via `jsPlugins` from `@stylistic/eslint-plugin`.
 
 ## TypeScript 7
 
-- **Oxlint:** funciona direto, não depende do pacote `typescript`.
-- **ESLint:** usa a mesma config `typescript`, mas o `typescript-eslint` ainda exige a API do TypeScript 6. Enquanto o peer range dele não incluir TS 7, instale os aliases:
+- **Oxlint:** works out of the box, does not depend on the `typescript` package.
+- **ESLint:** uses the same `typescript` config, but `typescript-eslint` still requires the TypeScript 6 API. Until its peer range includes TS 7, install the aliases:
 
 ```sh
 npm i -D typescript@npm:@typescript/typescript6@^6.0.2 @typescript/native@npm:typescript@^7
-```
-
-## Regras
-
-A fonte única é `src/rules.js`, exportada também pelo entry point principal:
-
-```js
-import rules from '@oniryk/lint'
 ```
