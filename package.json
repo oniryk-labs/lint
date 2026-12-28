@@ -1,0 +1,39 @@
+{
+  "name": "@oniryk/lint",
+  "version": "0.0.1",
+  "description": "Shared lint rules for JavaScript and TypeScript, with ESLint and Oxlint configs",
+  "license": "ISC",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./src/rules.d.ts", "default": "./src/rules.js" },
+    "./rules": { "types": "./src/rules.d.ts", "default": "./src/rules.js" },
+    "./eslint": { "types": "./src/eslint.d.ts", "default": "./src/eslint.js" },
+    "./oxlint": { "types": "./src/oxlint.d.ts", "default": "./src/oxlint.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@stylistic/eslint-plugin": "^6.0.0",
+    "eslint": "^9.0.0 || ^10.0.0",
+    "oxlint": "^1.0.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": { "optional": true },
+    "oxlint": { "optional": true },
+    "typescript-eslint": { "optional": true }
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint": "^10.17.0",
+    "oxlint": "^1.99.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
