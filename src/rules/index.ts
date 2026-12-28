@@ -1,13 +1,13 @@
 import type { Linter } from 'eslint'
-import { braceStyle } from './braceStyle.js'
+import { braceStyle } from './brace_style.js'
 import { curly } from './curly.js'
 import { indent } from './indent.js'
-import { noNestedTernary } from './noNestedTernary.js'
-import { noRestrictedSyntax } from './noRestrictedSyntax.js'
-import { noUnusedVars } from './noUnusedVars.js'
-import { objectShorthand } from './objectShorthand.js'
-import { paddingLineBetweenStatements } from './paddingLineBetweenStatements.js'
-import { preferConst } from './preferConst.js'
+import { noNestedTernary } from './no_nested_ternary.js'
+import { noRestrictedSyntax } from './no_restricted_syntax.js'
+import { noUnusedVars } from './no_unused_vars.js'
+import { objectShorthand } from './object_shorthand.js'
+import { paddingLineBetweenStatements } from './padding_line_between_statements.js'
+import { preferConst } from './prefer_const.js'
 
 export const rules: Linter.RulesRecord = {
   curly,
