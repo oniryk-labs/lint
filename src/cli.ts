@@ -15,7 +15,7 @@ export default [
   ...oniryk,
 ]
 `,
-    deps: ['@oniryk/lint', 'eslint', 'typescript-eslint', '@stylistic/eslint-plugin'],
+    deps: ['@oniryk/lint', '@eslint/js', 'eslint', 'typescript-eslint', '@stylistic/eslint-plugin'],
   },
   oxlint: {
     file: 'oxlint.config.ts',

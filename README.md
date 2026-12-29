@@ -7,7 +7,7 @@ Base lint rules recommended by Oniryk Labs for JavaScript and TypeScript project
 With ESLint:
 
 ```sh
-npm i -D @oniryk/lint eslint typescript-eslint @stylistic/eslint-plugin
+npm i -D @oniryk/lint @eslint/js eslint typescript-eslint @stylistic/eslint-plugin
 ```
 
 With Oxlint:
@@ -37,6 +37,8 @@ export default [
 ```
 
 The default export is an array with the `javascript` and `typescript` configs; both are also named exports if you only want one of them.
+
+Both configs already include the `recommended` rules from `@eslint/js` (`js/recommended`). In TypeScript files, the `eslintRecommended` adjustments from `typescript-eslint` are applied on top of them so JavaScript-only rules such as `no-undef` are turned off.
 
 In TypeScript files, `no-unused-vars` is applied through `@typescript-eslint/no-unused-vars` with the same options, because the base ESLint rule does not handle type-only usages well.
 

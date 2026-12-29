@@ -1,6 +1,6 @@
 {
   "name": "@oniryk/lint",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Shared lint rules for JavaScript and TypeScript, with ESLint and Oxlint configs",
   "license": "MIT",
   "type": "module",
@@ -39,12 +39,16 @@
     "access": "public"
   },
   "peerDependencies": {
+    "@eslint/js": "^9.0.0 || ^10.0.0",
     "@stylistic/eslint-plugin": "^6.0.0",
     "eslint": "^9.0.0 || ^10.0.0",
     "oxlint": "^1.0.0",
     "typescript-eslint": "^8.0.0"
   },
   "peerDependenciesMeta": {
+    "@eslint/js": {
+      "optional": true
+    },
     "eslint": {
       "optional": true
     },
@@ -56,6 +60,7 @@
     }
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.0",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
